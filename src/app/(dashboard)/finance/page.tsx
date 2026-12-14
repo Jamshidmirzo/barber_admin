@@ -39,7 +39,7 @@ const PERIODS: { key: Period }[] = [
 ];
 
 const card: React.CSSProperties = {
-  background:"var(--card)", border:"1px solid var(--border)", borderRadius:16, padding:20,
+  background:"var(--card)", border:"1px solid var(--border)", borderRadius:16, padding:"var(--card-pad)",
 };
 
 export default function FinancePage() {
@@ -72,8 +72,8 @@ export default function FinancePage() {
   const revDelta = stats?.compared_to_previous_week?.revenue_delta_pct ?? null;
 
   return (
-    <div style={{ padding:"32px 36px" }}>
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:28 }}>
+    <div className="page">
+      <div className="page-head" style={{ alignItems:"center", marginBottom:28 }}>
         <div>
           <h1 style={{ fontFamily:"var(--font-display)", fontSize:24, fontWeight:600, color:"var(--text)", margin:0 }}>
             {t("title")}
@@ -93,21 +93,21 @@ export default function FinancePage() {
       </div>
 
       {isLoading ? (
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:16, marginBottom:16 }}>
+        <div className="grid-4" style={{ gap:16, marginBottom:16 }}>
           {[1,2,3,4].map((i) => <div key={i} style={{ ...card, height:100, animation:"pulse 1.5s infinite" }} />)}
           <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}`}</style>
         </div>
       ) : stats ? (
         <>
           {/* 4 KPI cards */}
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:16, marginBottom:16 }}>
+          <div className="grid-4" style={{ gap:16, marginBottom:16 }}>
             {/* Revenue — gold gradient */}
             <div style={{
               background:"linear-gradient(150deg,color-mix(in srgb, var(--gold) 12%, transparent),transparent 60%),var(--card)",
-              border:"1px solid color-mix(in srgb, var(--gold) 20%, transparent)", borderRadius:16, padding:20,
-            }}>
+              border:"1px solid color-mix(in srgb, var(--gold) 20%, transparent)", borderRadius:16, minWidth:0,
+            }} className="kpi-card">
               <div style={{ fontSize:12, color:"var(--text2)", marginBottom:12 }}>{t("kpi.revenue.label")}</div>
-              <div style={{ fontFamily:"var(--font-display)", fontSize:26, fontWeight:600, color:"var(--gold)" }}>
+              <div className="kpi-value" style={{ fontFamily:"var(--font-display)", fontWeight:600, color:"var(--gold)" }}>
                 {fmt(stats.revenue_total_uzs, currency, locale)}
               </div>
               <div style={{ fontSize:12, color: revDelta != null && revDelta >= 0 ? "var(--green)" : "var(--red)", fontWeight:600, marginTop:8 }}>
@@ -118,7 +118,7 @@ export default function FinancePage() {
 
             <div style={card}>
               <div style={{ fontSize:12, color:"var(--text2)", marginBottom:12 }}>{t("kpi.appointments.label")}</div>
-              <div style={{ fontFamily:"var(--font-display)", fontSize:26, fontWeight:600 }}>
+              <div className="kpi-value" style={{ fontFamily:"var(--font-display)", fontWeight:600 }}>
                 {stats.appointments_total}
               </div>
               <div style={{ fontSize:12, color:"var(--text3)", marginTop:8 }}>
@@ -128,7 +128,7 @@ export default function FinancePage() {
 
             <div style={card}>
               <div style={{ fontSize:12, color:"var(--text2)", marginBottom:12 }}>{t("kpi.newClients.label")}</div>
-              <div style={{ fontFamily:"var(--font-display)", fontSize:26, fontWeight:600 }}>
+              <div className="kpi-value" style={{ fontFamily:"var(--font-display)", fontWeight:600 }}>
                 {stats.new_clients}
               </div>
               <div style={{ fontSize:12, color:"var(--text3)", marginTop:8 }}>{t("kpi.newClients.caption")}</div>
@@ -136,7 +136,7 @@ export default function FinancePage() {
 
             <div style={card}>
               <div style={{ fontSize:12, color:"var(--text2)", marginBottom:12 }}>{t("kpi.returning.label")}</div>
-              <div style={{ fontFamily:"var(--font-display)", fontSize:26, fontWeight:600 }}>
+              <div className="kpi-value" style={{ fontFamily:"var(--font-display)", fontWeight:600 }}>
                 {stats.returning_clients}
               </div>
               <div style={{ fontSize:12, color:"var(--text3)", marginTop:8 }}>{t("kpi.returning.caption")}</div>
@@ -144,14 +144,15 @@ export default function FinancePage() {
           </div>
 
           {/* Chart + Top services side by side */}
-          <div style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr", gap:16 }}>
+          <div className="grid-split" style={{ gap:16 }}>
             {/* Bar chart */}
-            <div style={{ ...card, padding:22 }}>
+            <div style={card}>
               <div style={{ fontFamily:"var(--font-display)", fontSize:17, fontWeight:600, marginBottom:18 }}>
                 {t("charts.byDay.title")}
               </div>
               {stats.appointments_by_day.length > 0 ? (
-                <div style={{ display:"flex", alignItems:"flex-end", gap:6, height:170 }}>
+                <div className="table-scroll">
+                <div style={{ display:"flex", alignItems:"flex-end", gap:6, height:170, minWidth: stats.appointments_by_day.length * 24 }}>
                   {stats.appointments_by_day.map((d) => {
                     const pct = d.count / maxCount;
                     const isMax = d.count === maxCount;
@@ -169,6 +170,7 @@ export default function FinancePage() {
                     );
                   })}
                 </div>
+                </div>
               ) : (
                 <div style={{ height:170, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--text3)", fontSize:13 }}>
                   {tCommon("noData")}
@@ -177,7 +179,7 @@ export default function FinancePage() {
             </div>
 
             {/* Top services */}
-            <div style={{ ...card, padding:22 }}>
+            <div style={card}>
               <div style={{ fontFamily:"var(--font-display)", fontSize:17, fontWeight:600, marginBottom:16 }}>
                 {t("charts.topServices.title")}
               </div>
@@ -186,7 +188,7 @@ export default function FinancePage() {
                   {stats.top_services.slice(0, 5).map((s) => (
                     <div key={s.service_name}>
                       <div style={{ display:"flex", alignItems:"baseline", justifyContent:"space-between", marginBottom:6 }}>
-                        <span style={{ fontSize:13, fontWeight:600, color:"var(--text)" }}>{s.service_name}</span>
+                        <span style={{ fontSize:13, fontWeight:600, color:"var(--text)", minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{s.service_name}</span>
                         <span style={{ fontFamily:"var(--font-display)", fontSize:12.5, color:"var(--gold)", fontWeight:600 }}>
                           {fmt(s.revenue, currency, locale)}
                         </span>

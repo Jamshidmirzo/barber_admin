@@ -44,7 +44,7 @@ export default function ClientDetailPage() {
 
   if (isLoading) {
     return (
-      <div style={{ padding:"32px 36px" }}>
+      <div className="page">
         <div style={{ height:20, width:100, background:"var(--surface)", borderRadius:4, marginBottom:24, animation:"pulse 1.5s infinite" }} />
         <div style={{ ...cardS, height:120, animation:"pulse 1.5s infinite" }} />
         <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}`}</style>
@@ -54,7 +54,7 @@ export default function ClientDetailPage() {
 
   if (isError || !data) {
     return (
-      <div style={{ padding:"32px 36px" }}>
+      <div className="page">
         <BackLink />
         <div style={{ display:"flex", flexDirection:"column", alignItems:"center", padding:"80px 0" }}>
           <UserRound size={36} style={{ color:"var(--text3)", marginBottom:12 }} />
@@ -69,17 +69,17 @@ export default function ClientDetailPage() {
   const idleColor = idle === null ? "" : idle > 60 ? "var(--red)" : idle > 30 ? "var(--gold)" : "var(--green)";
 
   return (
-    <div style={{ padding:"32px 36px", maxWidth:900 }}>
+    <div className="page page-narrow">
       <BackLink />
 
       {/* Header card */}
-      <div style={{ ...cardS, padding:24, marginBottom:16 }}>
-        <div style={{ display:"flex", alignItems:"flex-start", gap:16 }}>
+      <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
+        <div style={{ display:"flex", alignItems:"flex-start", gap:16, flexWrap:"wrap" }}>
           <div style={{ width:56, height:56, borderRadius:"var(--radius-lg)", background:"var(--gold-dim)", color:"var(--gold)", fontWeight:700, fontSize:18, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
             {initials(data.name)}
           </div>
-          <div style={{ flex:1, minWidth:0 }}>
-            <h1 style={{ color:"var(--text)", fontSize:20, fontWeight:700, margin:0 }}>{data.name}</h1>
+          <div style={{ flex:"1 1 200px", minWidth:0 }}>
+            <h1 style={{ color:"var(--text)", fontSize:20, fontWeight:700, margin:0, overflowWrap:"anywhere" }}>{data.name}</h1>
             <div style={{ display:"flex", flexWrap:"wrap", gap:"4px 16px", marginTop:6, fontSize:13, color:"var(--text2)" }}>
               <span style={{ display:"flex", alignItems:"center", gap:5 }}><Phone size={13} /> {data.phone}</span>
               {data.city_name && <span style={{ display:"flex", alignItems:"center", gap:5 }}><MapPin size={13} /> {data.city_name}</span>}
@@ -106,7 +106,7 @@ export default function ClientDetailPage() {
       </div>
 
       {/* KPI */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:12, marginBottom:16 }}>
+      <div className="grid-2 keep-2" style={{ marginBottom:16 }}>
         <KpiCard icon={<Calendar size={14} />} label={t("kpi.visits")} value={String(data.total_visits)} />
         <KpiCard icon={<Wallet size={14} />} label={t("kpi.revenue")} value={fmtMoney(data.total_spent, currency, locale)} />
       </div>
@@ -119,6 +119,7 @@ export default function ClientDetailPage() {
         {data.visits_history.length === 0 ? (
           <p style={{ color:"var(--text3)", fontSize:13, padding:"32px 20px", textAlign:"center" }}>{t("history.empty")}</p>
         ) : (
+          <div className="table-scroll">
           <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13 }}>
             <thead>
               <tr style={{ borderBottom:"1px solid var(--border)" }}>
@@ -138,6 +139,7 @@ export default function ClientDetailPage() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
     </div>
@@ -155,9 +157,9 @@ function BackLink() {
 
 function KpiCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)", padding:"16px 18px" }}>
+    <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)", padding:"16px 18px", minWidth:0 }}>
       <div style={{ display:"flex", alignItems:"center", gap:6, color:"var(--text3)", fontSize:11, marginBottom:6 }}>{icon} {label}</div>
-      <p style={{ color:"var(--text)", fontWeight:700, fontSize:18, margin:0 }}>{value}</p>
+      <p style={{ color:"var(--text)", fontWeight:700, fontSize:18, margin:0, overflowWrap:"anywhere" }}>{value}</p>
     </div>
   );
 }

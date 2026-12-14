@@ -174,7 +174,7 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div style={{ padding: "32px 36px" }}>
+    <div className="page">
 
       {/* Pulse animation */}
       <style>{`
@@ -197,18 +197,16 @@ export default function DashboardPage() {
       </div>
 
       {/* KPI row */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(4, 1fr)",
+      <div className="grid-4" style={{
         gap: 16,
         marginBottom: 16,
       }}>
         {kpis.map((k) => (
-          <div key={k.label} style={{
+          <div key={k.label} className="kpi-card" style={{
             background: "var(--card)",
             border: "1px solid var(--border)",
             borderRadius: "var(--radius-lg)",
-            padding: 20,
+            minWidth: 0,
           }}>
             <div style={{
               display: "flex", alignItems: "center",
@@ -229,9 +227,9 @@ export default function DashboardPage() {
               </>
             ) : (
               <>
-                <div style={{
+                <div className="kpi-value" style={{
                   fontFamily: "var(--font-display)",
-                  fontSize: 26, fontWeight: 600,
+                  fontWeight: 600,
                   lineHeight: 1, letterSpacing: "-0.01em",
                   color: "var(--text)",
                 }}>
@@ -248,9 +246,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Middle row: bar chart + top barbers */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "1.55fr 1fr",
+      <div className="grid-split" style={{
         gap: 16,
         marginBottom: 16,
       }}>
@@ -260,7 +256,7 @@ export default function DashboardPage() {
           background: "var(--card)",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-lg)",
-          padding: 22,
+          padding: "var(--card-pad)",
         }}>
           <div style={{
             display: "flex", alignItems: "baseline",
@@ -296,18 +292,18 @@ export default function DashboardPage() {
               {t("weekRevenue.empty")}
             </div>
           ) : (
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 14, height: 170, paddingTop: 8 }}>
+            <div className="week-bars" style={{ display: "flex", alignItems: "flex-end", height: 170, paddingTop: 8 }}>
               {d.week_revenue_by_day.map((bar) => {
                 const isMax = bar.revenue === maxRevenue;
                 const ratio = bar.revenue / maxRevenue;
                 const barH  = Math.max(Math.round(ratio * 150), 28);
                 return (
                   <div key={bar.date} style={{
-                    flex: 1, display: "flex", flexDirection: "column",
+                    flex: 1, minWidth: 0, display: "flex", flexDirection: "column",
                     alignItems: "center", gap: 9,
                     height: "100%", justifyContent: "flex-end",
                   }}>
-                    <div style={{ fontSize: 11, color: "var(--text2)", fontWeight: 600 }}>
+                    <div className="week-bar-value" style={{ color: "var(--text2)", fontWeight: 600, whiteSpace: "nowrap" }}>
                       {fmtRevenue(bar.revenue, units, locale)}
                     </div>
                     <div style={{
@@ -331,7 +327,7 @@ export default function DashboardPage() {
           background: "var(--card)",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-lg)",
-          padding: 22,
+          padding: "var(--card-pad)",
         }}>
           <div style={{
             fontFamily: "var(--font-display)",
@@ -404,7 +400,7 @@ export default function DashboardPage() {
         background: "var(--card)",
         border: "1px solid var(--border)",
         borderRadius: "var(--radius-lg)",
-        padding: 22,
+        padding: "var(--card-pad)",
       }}>
         <div style={{
           display: "flex", alignItems: "baseline",
@@ -451,7 +447,7 @@ export default function DashboardPage() {
                   className="apt-row"
                   style={{
                     display: "flex", alignItems: "center",
-                    gap: 16, padding: "12px 10px",
+                    padding: "12px 10px",
                     borderRadius: 11, transition: "background .15s",
                   }}
                 >
@@ -473,10 +469,10 @@ export default function DashboardPage() {
 
                   {/* Client + service */}
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--text)" }}>
+                    <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {apt.client_name}
                     </div>
-                    <div style={{ fontSize: 12, color: "var(--text3)", marginTop: 1 }}>
+                    <div style={{ fontSize: 12, color: "var(--text3)", marginTop: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {apt.service_name} · {apt.barber_name}
                     </div>
                   </div>

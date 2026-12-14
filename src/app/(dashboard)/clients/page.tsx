@@ -72,9 +72,9 @@ function CrmClients({ salonId }: { salonId: string }) {
   const cardS: React.CSSProperties = { background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)" };
 
   return (
-    <div style={{ padding:"32px 36px" }}>
+    <div className="page">
       {/* Header */}
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:24 }}>
+      <div className="page-head" style={{ alignItems:"center", marginBottom:24 }}>
         <div>
           <h1 style={{ fontFamily:"var(--font-display)", fontSize:24, fontWeight:600, color:"var(--text)", margin:0 }}>{t("title")}</h1>
           <p style={{ color:"var(--text2)", fontSize:13, marginTop:4 }}>{t("crm.subtitle", { count:total })}</p>
@@ -102,12 +102,12 @@ function CrmClients({ salonId }: { salonId: string }) {
           ) : items.length === 0 ? (
             <EmptyState text={debounced ? t("emptyState.notFound") : t("emptyState.noClients")} />
           ) : (
-            <div style={cardS}>
+            <div className="table-scroll" style={cardS}>
               <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13 }}>
                 <thead>
                   <tr style={{ borderBottom:"1px solid var(--border)" }}>
                     {[t("crm.table.name"), t("crm.table.phone"), t("crm.table.visits"), t("crm.table.revenue"), ""].map((h, i) => (
-                      <th key={h || `col-${i}`} style={{ textAlign: i >= 2 ? "right" : "left", color:"var(--text3)", fontWeight:600, fontSize:11, padding:"10px 16px", textTransform:"uppercase", letterSpacing:"0.05em" }}>{h}</th>
+                      <th key={h || `col-${i}`} className={i === 1 ? "hide-sm" : undefined} style={{ textAlign: i >= 2 ? "right" : "left", color:"var(--text3)", fontWeight:600, fontSize:11, padding:"10px 16px", textTransform:"uppercase", letterSpacing:"0.05em" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -123,7 +123,7 @@ function CrmClients({ salonId }: { salonId: string }) {
                           <span style={{ color:"var(--text)", fontWeight:500 }}>{c.name}</span>
                         </div>
                       </td>
-                      <td style={{ padding:"12px 16px", color:"var(--text2)" }}>{c.phone}</td>
+                      <td className="hide-sm" style={{ padding:"12px 16px", color:"var(--text2)" }}>{c.phone}</td>
                       <td style={{ padding:"12px 16px", textAlign:"right", color:"var(--text)", fontWeight:600 }}>{c.total_visits}</td>
                       <td style={{ padding:"12px 16px", textAlign:"right", color:"var(--text2)" }}>{fmtMoney(c.total_spent, currency, locale)}</td>
                       <td style={{ padding:"12px 8px" }}><ChevronRight size={14} style={{ color:"var(--text3)" }} /></td>
@@ -212,8 +212,8 @@ function PersonalClients() {
   const items = data?.items ?? [];
 
   return (
-    <div style={{ padding:"32px 36px" }}>
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:24 }}>
+    <div className="page">
+      <div className="page-head" style={{ alignItems:"center", marginBottom:24 }}>
         <div>
           <h1 style={{ fontFamily:"var(--font-display)", fontSize:24, fontWeight:600, color:"var(--text)", margin:0 }}>{t("title")}</h1>
           <p style={{ color:"var(--text2)", fontSize:13, marginTop:4 }}>{t("personal.subtitle", { count:data?.total ?? 0 })}</p>
@@ -239,7 +239,7 @@ function PersonalClients() {
             >
               <div style={{ width:40, height:40, borderRadius:"50%", background:"var(--gold-dim)", color:"var(--gold)", fontWeight:700, fontSize:13, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{initials(c.name)}</div>
               <div style={{ flex:1, minWidth:0 }}>
-                <p style={{ color:"var(--text)", fontWeight:500, fontSize:13, margin:0 }}>{c.name}</p>
+                <p style={{ color:"var(--text)", fontWeight:500, fontSize:13, margin:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{c.name}</p>
                 <p style={{ color:"var(--text2)", fontSize:12, margin:0 }}>{c.phone}</p>
               </div>
               <div style={{ textAlign:"right", flexShrink:0 }}>
@@ -273,11 +273,11 @@ function PersonalClients() {
 
 function ModalBox({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
-    <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.65)", display:"flex", alignItems:"center", justifyContent:"center", zIndex:50, padding:16 }}>
-      <div style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)", width:"100%", maxWidth:420, padding:24 }}>
+    <div className="modal-overlay" style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.65)", display:"flex", alignItems:"center", justifyContent:"center", zIndex:70 }}>
+      <div className="modal-box" style={{ background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)", width:"100%", maxWidth:420, padding:24 }}>
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:20 }}>
           <h2 style={{ color:"var(--text)", fontWeight:600, fontSize:16, margin:0 }}>{title}</h2>
-          <button onClick={onClose} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text3)", display:"flex" }}><X size={16} /></button>
+          <button onClick={onClose} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text3)", display:"flex", alignItems:"center", justifyContent:"center", width:44, height:44, margin:-12 }}><X size={16} /></button>
         </div>
         {children}
       </div>

@@ -114,7 +114,7 @@ export default function BarberDetailPage() {
   const inp: React.CSSProperties = { background:"var(--bg)", color:"var(--text)", border:"1px solid var(--border)", borderRadius:"var(--radius)", padding:"7px 12px", fontSize:13, outline:"none" };
 
   return (
-    <div style={{ padding:"32px 36px", maxWidth:900 }}>
+    <div className="page page-narrow">
       <Link href="/barbers" style={{ display:"inline-flex", alignItems:"center", gap:6, color:"var(--text2)", fontSize:13, textDecoration:"none", marginBottom:20 }}>
         <ArrowLeft size={14} /> {t("backToTeam")}
       </Link>
@@ -139,7 +139,7 @@ export default function BarberDetailPage() {
               ) : initials(data.name ?? "", data.phone ?? "")}
             </div>
             <div style={{ minWidth:0 }}>
-              <h1 style={{ color:"var(--text)", fontSize:20, fontWeight:700, margin:0 }}>{data.name ?? t("defaultName")}</h1>
+              <h1 style={{ color:"var(--text)", fontSize:20, fontWeight:700, margin:0, overflowWrap:"anywhere" }}>{data.name ?? t("defaultName")}</h1>
               <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginTop:4 }}>
                 {data.specializations?.length ? data.specializations.map((s) => (
                   <span key={s} style={{ fontSize:11, background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text2)", padding:"2px 8px", borderRadius:20 }}>{s}</span>
@@ -151,8 +151,8 @@ export default function BarberDetailPage() {
       )}
 
       {/* Credentials */}
-      <div style={{ ...cardS, padding:20, marginBottom:16 }}>
-        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:14 }}>
+      <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
+        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, flexWrap:"wrap", marginBottom:14 }}>
           <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:0 }}>{t("credentials.title")}</p>
           <button
             onClick={() => setCredRevealed((v) => !v)}
@@ -193,7 +193,7 @@ export default function BarberDetailPage() {
       </div>
 
       {/* Price list — read-only, filled in by the barber themselves */}
-      <div style={{ ...cardS, padding:20, marginBottom:16 }}>
+      <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
         <div style={{ marginBottom:14 }}>
           <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:0 }}>{t("priceList.title")}</p>
           <p style={{ color:"var(--text3)", fontSize:12, margin:"2px 0 0" }}>{t("priceList.subtitle")}</p>
@@ -243,7 +243,7 @@ export default function BarberDetailPage() {
 
       {/* Period selector */}
       <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:24, flexWrap:"wrap" }}>
-        <div style={{ display:"flex", background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius)", padding:4, gap:4 }}>
+        <div style={{ display:"flex", flexWrap:"wrap", background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius)", padding:4, gap:4 }}>
           {periods.map((p) => (
             <button key={p.key} onClick={() => setPeriod(p.key)} style={{ padding:"6px 12px", borderRadius:8, border:"none", cursor:"pointer", fontSize:13, fontWeight:500, background: period===p.key ? "var(--gold)" : "transparent", color: period===p.key ? "var(--on-gold)" : "var(--text2)" }}>
               {p.label}
@@ -251,7 +251,7 @@ export default function BarberDetailPage() {
           ))}
         </div>
         {period === "custom" && (
-          <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+          <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
             <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} style={inp} />
             <span style={{ color:"var(--text3)" }}>—</span>
             <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} style={inp} />
@@ -267,9 +267,9 @@ export default function BarberDetailPage() {
         <>
           {/* Content stats */}
           {hasContent && (
-            <div style={{ ...cardS, padding:20, marginBottom:16 }}>
+            <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
               <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:"0 0 14px" }}>{t("content.title")}</p>
-              <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
+              <div className="grid-4" style={{ gap:10 }}>
                 <ContentCard icon={<FileText size={14} />} label={t("content.posts")} value={contentData!.posts_count} />
                 <ContentCard icon={<Film size={14} />} label={t("content.reels")} value={contentData!.reels_count} />
                 <ContentCard icon={<Heart size={14} />} label={t("content.likes")} value={contentData!.likes_count} />
@@ -279,7 +279,7 @@ export default function BarberDetailPage() {
           )}
 
           {/* Time utilisation */}
-          <div style={{ ...cardS, padding:20, marginBottom:16 }}>
+          <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:10 }}>
               <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:0 }}>{t("timeUsage.title")}</p>
               <span style={{ fontSize:12, color: idlePct > 30 ? "var(--red)" : "var(--text3)" }}>{t("timeUsage.idlePct", { pct: idlePct })}</span>
@@ -288,14 +288,14 @@ export default function BarberDetailPage() {
               <div style={{ background:"var(--gold)", height:"100%", borderRadius:"5px 0 0 5px", width:`${efficiency}%` }} />
               <div style={{ background:"rgba(224,90,90,0.4)", height:"100%", borderRadius:"0 5px 5px 0", width:`${idlePct}%` }} />
             </div>
-            <div style={{ display:"flex", gap:16, marginTop:8, fontSize:12, color:"var(--text3)" }}>
+            <div style={{ display:"flex", flexWrap:"wrap", gap:"4px 16px", marginTop:8, fontSize:12, color:"var(--text3)" }}>
               <span style={{ display:"flex", alignItems:"center", gap:5 }}><span style={{ width:10, height:10, borderRadius:"50%", background:"var(--gold)", display:"inline-block" }} /> {t("timeUsage.worked", { hours: data.worked_hours })}</span>
               <span style={{ display:"flex", alignItems:"center", gap:5 }}><span style={{ width:10, height:10, borderRadius:"50%", background:"rgba(224,90,90,0.4)", display:"inline-block" }} /> {t("timeUsage.idle", { hours: data.idle_hours })}</span>
             </div>
           </div>
 
           {/* Revenue chart */}
-          <div style={{ ...cardS, padding:20, marginBottom:16 }}>
+          <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
             <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:"0 0 16px" }}>{t("revenueChart.title")}</p>
             {data.revenue_by_day.some((d) => d.revenue > 0) ? (
               <div style={{ height:240 }}>
@@ -318,16 +318,16 @@ export default function BarberDetailPage() {
           </div>
 
           {/* Two columns */}
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
+          <div className="grid-2" style={{ gap:16 }}>
             {/* Top services */}
-            <div style={{ ...cardS, padding:20 }}>
+            <div style={{ ...cardS, padding:"var(--card-pad)" }}>
               <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:"0 0 14px" }}>{t("topServices.title")}</p>
               {data.top_services.length > 0 ? (
                 <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
                   {data.top_services.map((s) => (
                     <div key={s.service_id}>
-                      <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4 }}>
-                        <span style={{ color:"var(--text2)", fontSize:13 }}>{s.name}</span>
+                      <div style={{ display:"flex", justifyContent:"space-between", gap:8, marginBottom:4 }}>
+                        <span style={{ color:"var(--text2)", fontSize:13, minWidth:0, overflowWrap:"anywhere" }}>{s.name}</span>
                         <span style={{ color:"var(--text3)", fontSize:12 }}>× {s.count}</span>
                       </div>
                       <div style={{ height:6, background:"var(--bg)", borderRadius:3, overflow:"hidden" }}>
@@ -342,9 +342,10 @@ export default function BarberDetailPage() {
             </div>
 
             {/* Recent clients */}
-            <div style={{ ...cardS, padding:20 }}>
+            <div style={{ ...cardS, padding:"var(--card-pad)", minWidth:0 }}>
               <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:"0 0 14px" }}>{t("recentClients.title")}</p>
               {data.recent_clients.length > 0 ? (
+                <div className="table-scroll">
                 <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
                   <thead>
                     <tr style={{ borderBottom:"1px solid var(--border)" }}>
@@ -366,6 +367,7 @@ export default function BarberDetailPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               ) : (
                 <p style={{ color:"var(--text3)", fontSize:13, textAlign:"center", padding:"24px 0" }}>{t("recentClients.empty")}</p>
               )}
@@ -380,8 +382,8 @@ export default function BarberDetailPage() {
 function SummaryCell({ label, value, small=false, border=false }: { label: string; value: string; small?: boolean; border?: boolean }) {
   return (
     <div style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"16px 8px", borderLeft: border ? "1px solid var(--border)" : "none" }}>
-      <p style={{ color:"var(--text)", fontWeight:700, fontSize: small ? 14 : 22, margin:0 }}>{value}</p>
-      <p style={{ color:"var(--text3)", fontSize:11, margin:"4px 0 0" }}>{label}</p>
+      <p style={{ color:"var(--text)", fontWeight:700, fontSize: small ? 14 : 22, margin:0, textAlign:"center", overflowWrap:"anywhere" }}>{value}</p>
+      <p style={{ color:"var(--text3)", fontSize:11, margin:"4px 0 0", textAlign:"center" }}>{label}</p>
     </div>
   );
 }

@@ -3,11 +3,11 @@ const pulse: React.CSSProperties = { animation:"pulse 1.5s infinite" };
 
 export default function ClientDetailLoading() {
   return (
-    <div style={{ padding:"32px 36px", maxWidth:900 }}>
+    <div className="page page-narrow">
       <div style={{ height:16, width:100, background:"var(--surface)", borderRadius:4, marginBottom:20, ...pulse }} />
 
       {/* Header card */}
-      <div style={{ ...cardS, padding:24, marginBottom:16 }}>
+      <div style={{ ...cardS, padding:"var(--card-pad)", marginBottom:16 }}>
         <div style={{ display:"flex", alignItems:"center", gap:16 }}>
           <div style={{ width:56, height:56, borderRadius:"var(--radius-lg)", background:"var(--bg)", flexShrink:0, ...pulse }} />
           <div style={{ display:"flex", flexDirection:"column", gap:8, flex:1 }}>
@@ -18,7 +18,7 @@ export default function ClientDetailLoading() {
       </div>
 
       {/* KPI */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:12, marginBottom:16 }}>
+      <div className="grid-2 keep-2" style={{ marginBottom:16 }}>
         <div style={{ ...cardS, height:66, ...pulse }} />
         <div style={{ ...cardS, height:66, ...pulse }} />
       </div>

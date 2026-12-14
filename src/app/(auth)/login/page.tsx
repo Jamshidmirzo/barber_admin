@@ -255,7 +255,7 @@ export default function LoginPage() {
       background:"var(--bg)",
       backgroundImage:"radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--gold) 8%, transparent) 0%, transparent 70%)",
     }}>
-      <div style={{ width:"100%", maxWidth:400, padding:"0 20px" }}>
+      <div style={{ width:"100%", maxWidth:400, padding:"32px 20px" }}>
 
         {/* Logo */}
         <div style={{ textAlign:"center", marginBottom:36 }}>
@@ -321,7 +321,7 @@ export default function LoginPage() {
                 style={{ ...inp, paddingRight:42 }}
               />
               <button type="button" onClick={() => setShowPass((s) => !s)} style={{
-                position:"absolute", right:12, top:"50%", transform:"translateY(-50%)",
+                position:"absolute", right:0, top:"50%", transform:"translateY(-50%)", width:44, height:44, justifyContent:"center",
                 background:"none", border:"none", cursor:"pointer", color:"var(--text3)", display:"flex", alignItems:"center", padding:0,
               }}>
                 {showPass ? <EyeOff size={16} /> : <Eye size={16} />}

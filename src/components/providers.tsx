@@ -50,6 +50,8 @@ function Toaster() {
         position: "fixed",
         top: 16,
         right: 16,
+        left: 16,
+        marginLeft: "auto",
         zIndex: 9999,
         display: "flex",
         flexDirection: "column",

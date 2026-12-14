@@ -51,7 +51,7 @@ function fmt(n: number | null | undefined, currency: string, locale: string) {
 function hh(h: number) { return `${String(h).padStart(2,"0")}:00`; }
 
 const cardStyle: React.CSSProperties = {
-  background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)", padding:24,
+  background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"var(--radius-lg)", padding:"var(--card-pad)",
 };
 
 export default function AnalyticsPage() {
@@ -79,7 +79,7 @@ export default function AnalyticsPage() {
   });
 
   return (
-    <div style={{ padding:"32px 36px" }}>
+    <div className="page">
 
       {/* Header */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:28, flexWrap:"wrap", gap:16 }}>
@@ -226,30 +226,30 @@ function TrendsSection({ q, heatmap }: { q: { data?: TrendsResponse; isLoading: 
   return (
     <>
       {/* KPI cards — 4 in a row matching design */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:16, marginBottom:20 }}>
-        <div style={cardStyle}>
+      <div className="grid-4" style={{ gap:16, marginBottom:20 }}>
+        <div style={{ ...cardStyle, minWidth:0 }}>
           <p style={{ color:"var(--text2)", fontSize:12, margin:"0 0 12px" }}>{t("kpi.avgCheck")}</p>
-          <p style={{ fontFamily:"var(--font-display)", color:"var(--text)", fontSize:26, fontWeight:600, margin:0 }}>{data ? fmt(data.avg_check, currency, locale) : "—"}</p>
+          <p className="kpi-value" style={{ fontFamily:"var(--font-display)", color:"var(--text)", fontWeight:600, margin:0 }}>{data ? fmt(data.avg_check, currency, locale) : "—"}</p>
           <p style={{ fontSize:12, color: up ? "var(--green)" : "var(--text3)", fontWeight:600, margin:"8px 0 0" }}>
             {data ? `${up ? "+" : ""}${growth}%` : ""} <span style={{ color:"var(--text3)", fontWeight:400 }}>{t("kpi.avgCheckCaption")}</span>
           </p>
         </div>
-        <div style={cardStyle}>
+        <div style={{ ...cardStyle, minWidth:0 }}>
           <p style={{ color:"var(--text2)", fontSize:12, margin:"0 0 12px" }}>{t("kpi.revenueGrowth")}</p>
-          <p style={{ fontFamily:"var(--font-display)", color: up ? "var(--gold)" : "var(--red)", fontSize:26, fontWeight:600, margin:0, display:"flex", alignItems:"center", gap:8 }}>
+          <p className="kpi-value" style={{ fontFamily:"var(--font-display)", color: up ? "var(--gold)" : "var(--red)", fontWeight:600, margin:0, display:"flex", alignItems:"center", gap:8 }}>
             {up ? <TrendingUp size={20} /> : <TrendingDown size={20} />}
             {data ? `${up ? "+" : ""}${growth}%` : "—"}
           </p>
           <p style={{ fontSize:12, color:"var(--text3)", margin:"8px 0 0" }}>{t("kpi.revenueGrowthCaption")}</p>
         </div>
-        <div style={cardStyle}>
+        <div style={{ ...cardStyle, minWidth:0 }}>
           <p style={{ color:"var(--text2)", fontSize:12, margin:"0 0 12px" }}>{t("kpi.peak")}</p>
           <p style={{ fontFamily:"var(--font-display)", color:"var(--text)", fontSize:20, fontWeight:600, margin:0 }}>
             {heatmap?.peak_day ? `${dayLabel(t, heatmap.peak_day, false)} ${heatmap.peak_hour != null ? hh(heatmap.peak_hour) : ""}` : "—"}
           </p>
           <p style={{ fontSize:12, color:"var(--text3)", margin:"8px 0 0" }}>{t("kpi.peakCaption")}</p>
         </div>
-        <div style={cardStyle}>
+        <div style={{ ...cardStyle, minWidth:0 }}>
           <p style={{ color:"var(--text2)", fontSize:12, margin:"0 0 12px" }}>{t("kpi.quiet")}</p>
           <p style={{ fontFamily:"var(--font-display)", color:"var(--text)", fontSize:20, fontWeight:600, margin:0 }}>
             {heatmap?.slowest_day ? `${dayLabel(t, heatmap.slowest_day, false)} ${heatmap.slowest_hour != null ? hh(heatmap.slowest_hour) : ""}` : "—"}
@@ -258,7 +258,7 @@ function TrendsSection({ q, heatmap }: { q: { data?: TrendsResponse; isLoading: 
         </div>
       </div>
 
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(340px,1fr))", gap:20, marginBottom:20 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(340px,100%),1fr))", gap:20, marginBottom:20 }}>
         {/* Line chart */}
         <div style={cardStyle}>
           <p style={{ color:"var(--text)", fontWeight:600, fontSize:14, margin:"0 0 18px" }}>{t("charts.revenueByWeekTitle")}</p>

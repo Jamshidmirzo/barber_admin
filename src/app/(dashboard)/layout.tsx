@@ -8,6 +8,7 @@ import {
   Users, UserRound, Clock,
   TrendingUp, Settings, LogOut,
   BarChart3, Sun, Moon, LayoutDashboard,
+  Menu, X,
 } from "lucide-react";
 import { useAuth, logout } from "@/hooks/useAuth";
 import { SalonProvider, isManager, useSalonContextQuery } from "@/hooks/useSalon";
@@ -45,13 +46,9 @@ const NAV_GROUPS = [
 // flat list used for route-blocking checks
 const nav = NAV_GROUPS.flatMap(g => g.items);
 
+// Shell, sidebar and main sizing live in globals.css (.shell / .sidebar /
+// .shell-main) — below 1024px the sidebar turns into a drawer.
 const S = {
-  root: { display:"flex", height:"100vh", background:"var(--bg)" } as React.CSSProperties,
-  aside: {
-    width: "var(--sidebar-w)", minWidth: "var(--sidebar-w)",
-    background: "var(--bg2)", borderRight: "1px solid var(--border)",
-    display:"flex", flexDirection:"column", overflow:"hidden",
-  } as React.CSSProperties,
   logo: { padding:"22px 18px 18px", borderBottom:"1px solid var(--border)" } as React.CSSProperties,
   logoRow: { display:"flex", alignItems:"center", gap:12 } as React.CSSProperties,
   logoIcon: {
@@ -61,7 +58,6 @@ const S = {
   } as React.CSSProperties,
   nav: { flex:1, padding:"10px 8px", overflowY:"auto", display:"flex", flexDirection:"column", gap:1 } as React.CSSProperties,
   bottom: { padding:"8px", borderTop:"1px solid var(--border)", display:"flex", flexDirection:"column", gap:1 } as React.CSSProperties,
-  main: { flex:1, overflowY:"auto" } as React.CSSProperties,
 };
 
 function NavBtn({ onClick, children, title }: { onClick: () => void; children: React.ReactNode; title?: string }) {
@@ -115,6 +111,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   useEffect(() => {
     document.documentElement.classList.toggle("light", !dark);
   }, [dark]);
+
+  // Drawer state for phones / iPad portrait. Remembers the page it was opened
+  // on, so navigating to another page closes it without an effect.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const menuOpen = menuOpenOn === pathname;
+  const setMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpenOn(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   const status = (error as { response?: { status?: number } })?.response?.status;
   useEffect(() => {
@@ -170,9 +178,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <SalonProvider value={data}>
-      <div style={S.root}>
+      <div className="shell">
 
-        <aside style={S.aside}>
+        <div className="sidebar-backdrop" data-open={menuOpen} onClick={() => setMenuOpen(false)} />
+
+        <aside className="sidebar" data-open={menuOpen}>
           {/* Logo */}
           <div style={S.logo}>
             <div style={S.logoRow}>
@@ -184,11 +194,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <HayrliMark style={{ width:20, height:19, color:"var(--on-gold)" }} />
                 )}
               </div>
-              <div style={{ minWidth:0 }}>
+              <div style={{ minWidth:0, flex:1 }}>
                 <p style={{ color:"var(--text)", fontWeight:600, fontSize:13, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }} title={data.salon.name}>
                   {data.salon.name}
                 </p>
               </div>
+              <button
+                className="sidebar-close"
+                onClick={() => setMenuOpen(false)}
+                aria-label={t("menu")}
+                style={{ width:44, height:44, marginRight:-8, alignItems:"center", justifyContent:"center", background:"transparent", border:"none", color:"var(--text2)", cursor:"pointer", flexShrink:0 }}
+              >
+                <X size={20} />
+              </button>
             </div>
           </div>
 
@@ -243,7 +261,31 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
-        <main style={S.main}>{children}</main>
+        <main className="shell-main">
+          {/* Phones / iPad portrait only — hidden ≥1024px by globals.css */}
+          <header className="topbar">
+            <button
+              onClick={() => setMenuOpen(true)}
+              aria-label={t("menu")}
+              aria-expanded={menuOpen}
+              style={{ width:44, height:44, display:"flex", alignItems:"center", justifyContent:"center", marginLeft:-6, background:"transparent", border:"none", color:"var(--text)", cursor:"pointer", flexShrink:0 }}
+            >
+              <Menu size={22} />
+            </button>
+            <div style={{ ...S.logoIcon, width:30, height:30, borderRadius:8 }}>
+              {data.salon.avatar_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={data.salon.avatar_url} alt="" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
+              ) : (
+                <HayrliMark style={{ width:16, height:15, color:"var(--on-gold)" }} />
+              )}
+            </div>
+            <span style={{ flex:1, minWidth:0, color:"var(--text)", fontWeight:600, fontSize:15, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+              {data.salon.name}
+            </span>
+          </header>
+          {children}
+        </main>
       </div>
     </SalonProvider>
   );

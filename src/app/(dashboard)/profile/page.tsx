@@ -108,7 +108,7 @@ export default function ProfilePage() {
 
   if (isLoading) {
     return (
-      <div style={{ padding: "32px 36px" }}>
+      <div className="page">
         <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 28, maxWidth: 620, animation: "pulse 1.5s infinite" }}>
           <div style={{ width: 72, height: 72, borderRadius: "50%", background: "var(--border)", marginBottom: 20 }} />
           <div style={{ height: 18, background: "var(--border)", borderRadius: 4, width: 160, marginBottom: 10 }} />
@@ -133,12 +133,12 @@ export default function ProfilePage() {
     : isKakaoPlaceholderPhone ? "K" : phone.slice(-2);
 
   return (
-    <div style={{ padding: "32px 36px" }}>
+    <div className="page">
       <h1 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, color: "var(--text)", margin: "0 0 28px" }}>
         {t("title")}
       </h1>
 
-      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 26, maxWidth: 620 }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "var(--card-pad)", maxWidth: 620 }}>
 
         {/* Avatar + name */}
         <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 26, paddingBottom: 22, borderBottom: "1px solid var(--border)" }}>
@@ -153,8 +153,8 @@ export default function ProfilePage() {
               ? <img src={data.photo_url} alt={fullName} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               : initials}
           </div>
-          <div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600, color: "var(--text)" }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600, color: "var(--text)", overflowWrap: "anywhere" }}>
               {fullName}
             </div>
             <div style={{ fontSize: 13, color: "var(--text2)", marginTop: 3 }}>
@@ -164,7 +164,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Form */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
+        <div className="grid-2" style={{ gap: 14, marginBottom: 14 }}>
           <div>
             <label style={label}>{t("fields.firstName")}</label>
             <input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder={t("placeholders.firstName")} style={inp} />
@@ -210,7 +210,7 @@ export default function ProfilePage() {
                     aria-label={`${t("specializations.remove")}: ${specLabel(s)}`}
                     style={{
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      width: 16, height: 16, borderRadius: "50%", border: "none",
+                      width: 22, height: 22, borderRadius: "50%", border: "none",
                       background: "rgba(0,0,0,0.15)", color: "inherit", cursor: "pointer", padding: 0,
                     }}
                   >
@@ -304,7 +304,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Business info — captured at registration */}
-      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 26, maxWidth: 620, marginTop: 20 }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "var(--card-pad)", maxWidth: 620, marginTop: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
           <Building2 size={16} style={{ color: "var(--gold)" }} />
           <span style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 600, color: "var(--text)" }}>
@@ -312,7 +312,7 @@ export default function ProfilePage() {
           </span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: data.country === "kr" ? 14 : 0 }}>
+        <div className="grid-2" style={{ gap: 14, marginBottom: data.country === "kr" ? 14 : 0 }}>
           <div>
             <label style={label}>{t("business.salonName")}</label>
             <input value={salon.name} disabled style={{ ...inp, opacity: 0.5, cursor: "not-allowed" }} />
@@ -332,7 +332,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Danger zone — self-service account deletion (DELETE /profile) */}
-      <div style={{ background: "var(--card)", border: "1px solid rgba(224,90,90,0.35)", borderRadius: "var(--radius-lg)", padding: 26, maxWidth: 620, marginTop: 20 }}>
+      <div style={{ background: "var(--card)", border: "1px solid rgba(224,90,90,0.35)", borderRadius: "var(--radius-lg)", padding: "var(--card-pad)", maxWidth: 620, marginTop: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
           <AlertTriangle size={16} style={{ color: "var(--red)" }} />
           <span style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 600, color: "var(--text)" }}>
@@ -358,20 +358,20 @@ export default function ProfilePage() {
       </div>
 
       {showDeleteModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)",
-          display: "flex", alignItems: "center", justifyContent: "center", zIndex: 50, padding: 20,
+          display: "flex", alignItems: "center", justifyContent: "center", zIndex: 70,
         }}>
-          <div style={{
+          <div className="modal-box" style={{
             background: "var(--surface)", border: "1px solid var(--border)",
-            borderRadius: "var(--radius-lg)", width: "100%", maxWidth: 440, padding: 28,
+            borderRadius: "var(--radius-lg)", width: "100%", maxWidth: 440, padding: "var(--card-pad)",
           }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
               <h2 style={{ color: "var(--red)", fontSize: 17, fontWeight: 600, margin: 0 }}>{t("dangerZone.modalTitle")}</h2>
               <button
                 onClick={() => setShowDeleteModal(false)}
                 disabled={deleteAccountMutation.isPending}
-                style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text2)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text2)", width: 44, height: 44, margin: -12, display: "flex", alignItems: "center", justifyContent: "center" }}
               >
                 <X size={18} />
               </button>

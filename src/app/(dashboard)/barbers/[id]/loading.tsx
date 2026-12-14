@@ -3,7 +3,7 @@ const pulse: React.CSSProperties = { animation:"pulse 1.5s infinite" };
 
 export default function BarberDetailLoading() {
   return (
-    <div style={{ padding:"32px 36px", maxWidth:900 }}>
+    <div className="page page-narrow">
       <div style={{ height:16, width:100, background:"var(--surface)", borderRadius:4, marginBottom:20, ...pulse }} />
 
       {/* Header */}

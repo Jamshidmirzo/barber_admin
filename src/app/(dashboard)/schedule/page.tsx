@@ -93,7 +93,7 @@ function TeamScheduleGrid() {
   };
 
   return (
-    <div style={{ padding: "28px 32px" }}>
+    <div className="page">
       {/* Header */}
       <div style={{ marginBottom: 24 }}>
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, color: "var(--text)", margin: 0 }}>
@@ -122,7 +122,7 @@ function TeamScheduleGrid() {
           </button>
           <button
             onClick={() => setAnchor(fmtDateISO(new Date()))}
-            style={{ fontSize: 12, color: "var(--gold)", background: "none", border: "none", cursor: "pointer", marginLeft: 4 }}
+            style={{ fontSize: 12, color: "var(--gold)", background: "none", border: "none", cursor: "pointer", marginLeft: 4, minHeight: 34, padding: "0 6px" }}
           >
             {t("team.today")}
           </button>
@@ -148,10 +148,11 @@ function TeamScheduleGrid() {
           {t("team.emptyMasters")}
         </div>
       ) : (
-        <div style={{ ...card, overflow: "hidden" }}>
+        <div className="table-scroll" style={card}>
+          <div style={{ minWidth: "fit-content" }}>
           {/* Header row */}
-          <div style={{ display: "grid", gridTemplateColumns: "180px repeat(7,1fr)", borderBottom: "1px solid var(--border)" }}>
-            <div style={{ padding: "14px 18px", fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em", color: "var(--text3)", fontWeight: 600 }}>
+          <div className="sched-grid" style={{ borderBottom: "1px solid var(--border)" }}>
+            <div className="sched-name" style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em", color: "var(--text3)", fontWeight: 600 }}>
               {t("team.masterColumn")}
             </div>
             {DAY_KEYS.map((key, i) => {
@@ -166,8 +167,8 @@ function TeamScheduleGrid() {
 
           {/* Body rows */}
           {barbers.map((b) => (
-            <div key={b.master_id} style={{ display: "grid", gridTemplateColumns: "180px repeat(7,1fr)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-              <div style={{ padding: "14px 18px", display: "flex", alignItems: "center", gap: 10 }}>
+            <div key={b.master_id} className="sched-grid" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+              <div className="sched-name" style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
                 <Avatar name={b.name} url={b.avatar_url} />
                 <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: "var(--text)" }}>
                   {b.name}
@@ -215,18 +216,19 @@ function TeamScheduleGrid() {
               })}
             </div>
           ))}
+          </div>
         </div>
       )}
 
       {/* KPI cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16, marginTop: 16 }}>
+      <div className="grid-3" style={{ gap: 16, marginTop: 16 }}>
         <KpiCard label={t("team.kpiBookings")} value={String(weeklyStats.totalBooked)} />
         <KpiCard label={t("team.kpiRevenue")} value={weeklyStats.totalRevenue > 0 ? fmtMoney(weeklyStats.totalRevenue, t("team.million")) : "—"} gold />
         <KpiCard label={t("team.kpiAvgLoad")} value={`${weeklyStats.avgLoad}%`} />
       </div>
 
       {/* Legend */}
-      <div style={{ display: "flex", gap: 16, marginTop: 16, fontSize: 12, color: "var(--text2)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", marginTop: 16, fontSize: 12, color: "var(--text2)" }}>
         <span style={{ display: "flex", alignItems: "center", gap: 7 }}>
           <span style={{ width: 14, height: 14, borderRadius: 4, background: "var(--gold-dim)", border: "1px solid color-mix(in srgb, var(--gold) 32%, transparent)", display: "inline-block" }} />
           {t("team.legendBooked")}
@@ -254,11 +256,13 @@ function DetailModal({ target, onClose }: { target: DetailTarget; onClose: () =>
   return (
     <div
       onClick={onClose}
-      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 50, padding: 16 }}
+      className="modal-overlay"
+      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 70 }}
     >
       <div
+        className="modal-box"
         onClick={(e) => e.stopPropagation()}
-        style={{ width: "100%", maxWidth: 420, maxHeight: "80vh", overflowY: "auto", background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 22 }}
+        style={{ width: "100%", maxWidth: 420, background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: 22 }}
       >
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 4 }}>
           <div>
@@ -271,7 +275,7 @@ function DetailModal({ target, onClose }: { target: DetailTarget; onClose: () =>
           </div>
           <button
             onClick={onClose}
-            style={{ background: "transparent", border: "none", color: "var(--text2)", fontSize: 13, cursor: "pointer", padding: 4 }}
+            style={{ background: "transparent", border: "none", color: "var(--text2)", fontSize: 13, cursor: "pointer", padding: "0 4px", minHeight: 44, marginTop: -10 }}
           >
             {t("team.detail.close")}
           </button>
@@ -292,7 +296,7 @@ function DetailModal({ target, onClose }: { target: DetailTarget; onClose: () =>
                   <div style={{ fontWeight: 600, fontSize: 13, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {s.client_name ?? t("team.detail.unknownClient")}
                   </div>
-                  <div style={{ fontSize: 12, color: "var(--text3)", marginTop: 1 }}>
+                  <div style={{ fontSize: 12, color: "var(--text3)", marginTop: 1, overflowWrap: "anywhere" }}>
                     {s.service ?? t("team.detail.unknownService")}
                   </div>
                 </div>
@@ -332,9 +336,9 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
 
 function KpiCard({ label, value, gold }: { label: string; value: string; gold?: boolean }) {
   return (
-    <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 15, padding: 20 }}>
+    <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 15, padding: "var(--card-pad)", minWidth: 0 }}>
       <div style={{ fontSize: 12, color: "var(--text2)", marginBottom: 10 }}>{label}</div>
-      <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, color: gold ? "var(--gold)" : "var(--text)" }}>
+      <div style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, color: gold ? "var(--gold)" : "var(--text)", overflowWrap: "anywhere" }}>
         {value}
       </div>
     </div>

@@ -98,7 +98,7 @@ export default function BarbersPage() {
   }
 
   return (
-    <div style={{ padding:"32px 36px" }}>
+    <div className="page">
 
       {/* Header */}
       <div style={{ marginBottom:28 }}>
@@ -106,7 +106,7 @@ export default function BarbersPage() {
           {t("title")}
         </h1>
         <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
-          <div style={{ position:"relative", flex:1, minWidth:220, maxWidth:360 }}>
+          <div style={{ position:"relative", flex:"1 1 220px", maxWidth:360 }}>
             <Search size={16} style={{ position:"absolute", left:13, top:"50%", transform:"translateY(-50%)", color:"var(--text3)", pointerEvents:"none" }} />
             <input
               value={filterQ}
@@ -119,7 +119,7 @@ export default function BarbersPage() {
               }}
             />
           </div>
-          <div style={{ flex:1 }} />
+          <div className="hide-sm" style={{ flex:1 }} />
           <button
             onClick={() => { setShowModal(true); setFormErr(""); setForm((p) => ({ ...p, phone: phoneCode })); }}
             style={{
@@ -138,7 +138,7 @@ export default function BarbersPage() {
         <div style={{
           marginBottom:24, background:"rgba(76,175,125,0.08)",
           border:"1px solid rgba(76,175,125,0.2)", borderRadius:"var(--radius-lg)",
-          padding:"16px 20px", display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:16,
+          padding:"16px 20px", display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:16, flexWrap:"wrap",
         }}>
           <div>
             <p style={{ color:"var(--green)", fontWeight:600, fontSize:13, margin:"0 0 8px" }}>
@@ -165,7 +165,7 @@ export default function BarbersPage() {
             </button>
             <button
               onClick={() => setCreated(null)}
-              style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text3)", padding:"6px" }}
+              style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text3)", width:36, height:36, display:"flex", alignItems:"center", justifyContent:"center" }}
             >
               <X size={14} />
             </button>
@@ -175,7 +175,7 @@ export default function BarbersPage() {
 
       {/* Skeleton */}
       {isLoading && (
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:16 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(280px,100%),1fr))", gap:16 }}>
           {[1,2,3].map((i) => (
             <div key={i} style={{
               background:"var(--surface)", border:"1px solid var(--border)",
@@ -210,7 +210,7 @@ export default function BarbersPage() {
 
       {/* Grid */}
       {!isLoading && data && data.items.length > 0 && (
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))", gap:16 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(300px,100%),1fr))", gap:16 }}>
           {data.items.filter((b) => {
             if (!filterQ) return true;
             const q = filterQ.toLowerCase();
@@ -288,23 +288,23 @@ export default function BarbersPage() {
 
       {/* Modal */}
       {showModal && (
-        <div style={{
+        <div className="modal-overlay" style={{
           position:"fixed", inset:0, background:"rgba(0,0,0,0.7)",
-          display:"flex", alignItems:"center", justifyContent:"center", zIndex:50, padding:20,
+          display:"flex", alignItems:"center", justifyContent:"center", zIndex:70,
         }}>
-          <div style={{
+          <div className="modal-box" style={{
             background:"var(--surface)", border:"1px solid var(--border)",
-            borderRadius:"var(--radius-lg)", width:"100%", maxWidth:440, padding:28,
+            borderRadius:"var(--radius-lg)", width:"100%", maxWidth:440, padding:"var(--card-pad)",
           }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:20 }}>
               <h2 style={{ color:"var(--text)", fontSize:17, fontWeight:600, margin:0 }}>{t("modal.title")}</h2>
-              <button onClick={() => setShowModal(false)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text2)" }}>
+              <button onClick={() => setShowModal(false)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text2)", width:44, height:44, margin:-12, display:"flex", alignItems:"center", justifyContent:"center" }}>
                 <X size={18} />
               </button>
             </div>
 
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-              <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+              <div className="grid-2" style={{ gap:10 }}>
                 {(["name","last_name"] as const).map((f) => (
                   <div key={f}>
                     <label style={{ display:"block", fontSize:12, color:"var(--text2)", marginBottom:5, fontWeight:500 }}>
@@ -343,7 +343,7 @@ export default function BarbersPage() {
                   />
                   <button
                     type="button" onClick={() => setShowPass((v) => !v)}
-                    style={{ position:"absolute", right:12, top:"50%", transform:"translateY(-50%)", background:"none", border:"none", cursor:"pointer", color:"var(--text2)" }}
+                    style={{ position:"absolute", right:0, top:"50%", transform:"translateY(-50%)", width:44, height:44, display:"flex", alignItems:"center", justifyContent:"center", background:"none", border:"none", cursor:"pointer", color:"var(--text2)" }}
                   >
                     {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
