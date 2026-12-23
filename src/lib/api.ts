@@ -32,7 +32,9 @@ api.interceptors.request.use((config) => {
 
     // Lets the backend return DomainError messages (parseApiError) in the
     // admin's selected dashboard language instead of always Russian.
-    const locale = readLocaleCookie();
+    // No saved choice → the language the page was rendered in (which
+    // follows the browser's system language).
+    const locale = readLocaleCookie() ?? (document.documentElement.lang || null);
     if (locale) config.headers["X-Locale"] = locale;
   }
   return config;

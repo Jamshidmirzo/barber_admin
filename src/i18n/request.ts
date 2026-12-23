@@ -1,12 +1,21 @@
 import { getRequestConfig } from "next-intl/server";
-import { cookies } from "next/headers";
-import { defaultLocale, isLocale, localeCookieName } from "./config";
+import { cookies, headers } from "next/headers";
+import {
+  defaultLocale,
+  isLocale,
+  localeCookieName,
+  localeFromAcceptLanguage,
+} from "./config";
 import { NAMESPACES } from "./namespaces";
 
 export default getRequestConfig(async () => {
   const cookieStore = await cookies();
   const cookieLocale = cookieStore.get(localeCookieName)?.value;
-  const locale = isLocale(cookieLocale) ? cookieLocale : defaultLocale;
+  // Saved choice first; otherwise follow the browser/system language.
+  const locale = isLocale(cookieLocale)
+    ? cookieLocale
+    : (localeFromAcceptLanguage((await headers()).get("accept-language")) ??
+      defaultLocale);
 
   const messages: Record<string, unknown> = {};
   await Promise.all(
