@@ -6,7 +6,8 @@ import { Save, Building2, X, AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import api from "@/lib/api";
 import { logout } from "@/hooks/useAuth";
-import { useSalon } from "@/hooks/useSalon";
+import { isManager, useSalon, type SalonContextData } from "@/hooks/useSalon";
+import HijabFriendlyField from "@/components/HijabFriendlyField";
 import { useProfileQuery, type Profile } from "@/hooks/useProfile";
 import { useSpecializationsQuery, useSpecializationLabel } from "@/hooks/useSpecializations";
 
@@ -95,6 +96,14 @@ export default function ProfilePage() {
   function set(k: keyof typeof form, v: string) {
     setForm((prev) => ({ ...prev, [k]: v }));
   }
+
+  const tHijab = useTranslations("HijabFriendly");
+  const hijabMutation = useMutation({
+    mutationFn: (value: boolean) => api.patch(`/salons/${salon.id}`, { hijab_friendly: value }),
+    onSuccess: (res) => {
+      qc.setQueryData<SalonContextData>(["salon-context"], (prev) => (prev ? { ...prev, salon: res.data } : prev));
+    },
+  });
 
   // Owner: this account owns the salon, so deleting it cascades away the
   // whole business (server-side, see profile_service.delete_account) — the
@@ -327,6 +336,21 @@ export default function ProfilePage() {
           <div>
             <label style={label}>{t("business.brn")}</label>
             <input value={salon.business_registration_number ?? "—"} disabled style={{ ...inp, opacity: 0.5, cursor: "not-allowed" }} />
+          </div>
+        )}
+
+        {data.country === "kr" && isManager(role) && (
+          <div style={{ marginTop: 14 }}>
+            <HijabFriendlyField
+              checked={hijabMutation.isPending ? hijabMutation.variables : salon.hijab_friendly}
+              onChange={(value) => hijabMutation.mutate(value)}
+              disabled={hijabMutation.isPending || salon.hijab_friendly_blocked}
+            />
+            {(salon.hijab_friendly_blocked || hijabMutation.isError) && (
+              <p style={{ color: "var(--red)", fontSize: 12, marginTop: 8 }}>
+                {salon.hijab_friendly_blocked ? tHijab("blocked") : tHijab("error")}
+              </p>
+            )}
           </div>
         )}
       </div>

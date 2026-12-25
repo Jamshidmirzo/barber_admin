@@ -15,6 +15,7 @@ export const NAMESPACES = [
   "Profile",
   "KakaoMap",
   "YandexMap",
+  "HijabFriendly",
 ] as const;
 
 export type Namespace = (typeof NAMESPACES)[number];
