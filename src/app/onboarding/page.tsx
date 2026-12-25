@@ -11,7 +11,6 @@ import { useSalonContextQuery } from "@/hooks/useSalon";
 import { useProfileQuery } from "@/hooks/useProfile";
 import KakaoMapPicker from "@/components/KakaoMapPicker";
 import YandexMapPicker from "@/components/YandexMapPicker";
-import HijabFriendlyField from "@/components/HijabFriendlyField";
 import { isCoordsOnly, type PickedPlace } from "@/lib/geo";
 
 type PlaceResult = PickedPlace;
@@ -66,7 +65,6 @@ export default function OnboardingPage() {
 
   const [name, setName] = useState("");
   const [brn, setBrn] = useState("");
-  const [hijabFriendly, setHijabFriendly] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -140,10 +138,7 @@ export default function OnboardingPage() {
     try {
       await api.post("/salons", {
         name: name.trim(),
-        ...(isKorea ? {
-          business_registration_number: brn.replace(/[\s-]/g, ""),
-          hijab_friendly: hijabFriendly,
-        } : {}),
+        ...(isKorea ? { business_registration_number: brn.replace(/[\s-]/g, "") } : {}),
         ...(selectedPlace ? {
           address: effectiveAddress,
           latitude: selectedPlace.latitude,
@@ -336,11 +331,6 @@ export default function OnboardingPage() {
                 </p>
               </div>
             </div>
-          )}
-
-          {/* Hijob-friendly opt-in — Korea only */}
-          {isKorea && (
-            <HijabFriendlyField checked={hijabFriendly} onChange={setHijabFriendly} disabled={submitting} />
           )}
 
           {error && (
