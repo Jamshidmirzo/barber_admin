@@ -23,6 +23,8 @@ export interface Salon {
   business_registration_number: string | null;
   latitude: number | null;
   longitude: number | null;
+  hijab_friendly: boolean;
+  hijab_friendly_blocked: boolean;
   created_at: string | null;
 }
 

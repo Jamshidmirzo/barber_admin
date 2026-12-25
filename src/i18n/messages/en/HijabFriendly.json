@@ -1,0 +1,12 @@
+{
+  "label": "Hijob-friendly salon",
+  "intro": "By ticking this, you agree that for these visits your salon provides:",
+  "conditions": {
+    "femaleStylist": "A female stylist",
+    "privateRoom": "A private room",
+    "noPhotos": "No photos or video"
+  },
+  "hint": "Clients will see it once at least one of your female stylists also turns it on in Hayrli Pro.",
+  "blocked": "Hayrli has switched this off for your salon. Please contact support.",
+  "error": "Could not save. Please try again."
+}
